@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "Magpie Bridge",
+  "description": "从你配置的 Magpie 网关读取用量、多账号额度和余额。",
+  "tags": ["magpie", "codex", "usage", "quota", "账号池"],
+  "screenshots": [
+    ".kettu/screenshots/usage.png",
+    ".kettu/screenshots/quotas-dark.png"
+  ],
+  "locales": {
+    "en": {
+      "name": "Magpie Bridge",
+      "description": "Read usage, quotas and balances from your Magpie gateway."
+    }
+  }
+}

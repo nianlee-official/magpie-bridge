@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magpie 网关用量</title>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <main>
+    <header class="toolbar">
+      <h1>用量统计</h1>
+      <div class="switch" id="period" role="group" aria-label="统计周期">
+        <button data-value="today" aria-pressed="true">今天</button>
+        <button data-value="7d">近 7 天</button>
+        <button data-value="30d">近 30 天</button>
+      </div>
+      <div class="sync">
+        <span id="updated" role="status">正在读取用量…</span>
+        <button id="refresh" aria-label="刷新用量和额度" title="刷新用量和额度">↻</button>
+      </div>
+    </header>
+    <div id="notice" role="alert" hidden></div>
+    <section id="usage" hidden aria-label="网关统计">
+      <div class="panel stats" id="metrics"></div>
+      <div class="insights">
+        <section class="panel trend">
+          <div class="bar">
+            <h2 id="interval">每小时用量</h2>
+            <div class="switch" id="metric" role="group" aria-label="趋势指标">
+              <button data-value="tokens" aria-pressed="true">Token</button>
+              <button data-value="calls">请求</button>
+              <button data-value="cost">费用</button>
+            </div>
+          </div>
+          <div id="legend"></div>
+          <div id="chart"></div>
+        </section>
+        <section class="panel details">
+          <div class="bar">
+            <h2>用量明细</h2>
+            <div class="switch" id="dimension" role="group" aria-label="明细分组">
+              <button data-value="models" aria-pressed="true">模型</button>
+              <button data-value="agents">智能体</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table aria-label="用量明细">
+              <thead><tr>
+                <th><button data-key="name">模型</button></th>
+                <th><button data-key="calls">请求数</button></th>
+                <th><button data-key="tokens">Token</button></th>
+                <th><button data-key="cost">估算费用</button></th>
+              </tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="quotas" hidden>
+      <div class="toolbar">
+        <h1>套餐额度</h1>
+        <div class="switch" id="basis" role="group" aria-label="额度显示方式">
+          <button data-value="left" aria-pressed="true">剩余</button>
+          <button data-value="used">已用</button>
+        </div>
+        <button id="order" title="切换账号名称排序方向">账号名称 ↑</button>
+      </div>
+      <div id="cards"></div>
+    </section>
+    <div id="empty" class="empty" hidden>请先在 Magpie 中添加账号</div>
+  </main>
+  <script src="./dashboard.js"></script>
+</body>
+</html>

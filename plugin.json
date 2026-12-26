@@ -1,0 +1,89 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "magpie-bridge",
+  "version": "0.3.3",
+  "description": "Read usage, quotas and balances from your Magpie gateway.",
+  "locales": {
+    "zh-CN": {
+      "description": "从你配置的 Magpie 网关读取用量、多账号额度和余额。"
+    }
+  },
+  "category": "integration",
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "kettu": ">=0.1.99",
+      "api": 1,
+      "title": "Magpie Bridge",
+      "script": "./sh.kettu/main.js",
+      "permissions": ["network.custom"],
+      "settings": [
+        {
+          "key": "gateway",
+          "type": "url",
+          "required": true,
+          "title": "Magpie 网关地址",
+          "description": "本机请填写 http://127.0.0.1:3425 ，使用其他端口时请相应修改。"
+        },
+        {
+          "key": "token",
+          "type": "secret",
+          "title": "网关密钥（可选）",
+          "description": "网关要求验证时填写。密钥需要有读取用量和额度的权限。"
+        },
+        {
+          "key": "interval",
+          "type": "number",
+          "title": "刷新间隔",
+          "unit": "秒",
+          "min": 15,
+          "max": 3600,
+          "step": 15,
+          "default": 60
+        },
+        {
+          "key": "codexMode",
+          "type": "select",
+          "title": "Codex Plus 额度显示",
+          "description": "账号池按有效账号等权计算 5 小时和 7 天的已用比例。至少需要两个账号，未参与汇总的账号单独显示。计入主圆环时，Kettu 优先采用 Magpie 的账号池。",
+          "default": "both",
+          "options": [
+            { "value": "individual", "title": "独立账号" },
+            { "value": "pool", "title": "合并账号池" },
+            { "value": "both", "title": "账号池 + 明细" }
+          ]
+        },
+        {
+          "key": "merge",
+          "type": "boolean",
+          "title": "与 Kettu 的同账号额度合并",
+          "description": "用服务商和邮箱匹配原生卡片。Kettu 采用较新的额度读数。关闭后独立展示。",
+          "default": true
+        }
+      ],
+      "quotaSource": {
+        "id": "magpie",
+        "title": "Magpie",
+        "description": "从 Magpie 读取各账号最近同步的额度、重置时间和余额。",
+        "minRefreshSeconds": 15
+      },
+      "views": [
+        { "id": "today", "kind": "page", "title": "Magpie · 今日网关用量" },
+        { "id": "dashboard", "kind": "page", "title": "Magpie 网关用量", "icon": "chart" },
+        {
+          "id": "overview",
+          "kind": "custom",
+          "title": "Magpie 网关用量",
+          "icon": "chart",
+          "entry": "./sh.kettu/ui/index.html",
+          "fallback": "dashboard"
+        }
+      ],
+      "slots": [
+        { "slot": "usage.card", "id": "summary", "title": "Magpie · 今日网关用量", "view": "today" },
+        { "slot": "sidebar.page", "id": "usage", "title": "Magpie", "icon": "chart", "view": "overview" },
+        { "slot": "statusbar.item", "id": "remaining", "title": "Magpie 最近使用的账号", "view": "overview" }
+      ]
+    }
+  }
+}
